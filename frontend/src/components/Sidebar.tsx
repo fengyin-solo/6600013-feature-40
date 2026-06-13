@@ -1,6 +1,7 @@
 import { useDesignStore } from '../store/design'
 import { THEMES } from '../themes/palettes'
 import type { PatternType } from '../types'
+import ExportMenu from './ExportMenu'
 
 const PATTERNS: { value: PatternType; label: string }[] = [
   { value: 'spiral',  label: '🌀 螺旋' },
@@ -92,9 +93,12 @@ export default function Sidebar() {
       </div>
 
       {/* Export */}
-      <div className="flex gap-2 mt-2">
-        <button onClick={() => store.exportSvg()} className="flex-1 py-2 bg-teal-600 rounded text-sm font-medium">⬇ SVG</button>
-        <button onClick={() => store.exportPng()} className="flex-1 py-2 bg-rose-600 rounded text-sm font-medium">⬇ PNG</button>
+      <div className="mt-auto pt-4 border-t border-gray-700">
+        <div className="flex items-center justify-between mb-2">
+          <label className="text-xs text-gray-400 font-medium">导出</label>
+          <span className="text-[10px] text-gray-500">共 10 种格式</span>
+        </div>
+        <ExportMenu />
       </div>
     </div>
   )
